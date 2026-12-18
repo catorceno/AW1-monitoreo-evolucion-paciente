@@ -10,9 +10,6 @@ la API** cuando se rompe y **dónde está su prueba**.
 | **E1** | 07/12/2026 | Persona 1: cirujano oncólogo, Hospital "El Bajío del Oriente" (2do nivel). Persona 2: médico del programa Mi Salud, Centro Médico Fátima (1er nivel). Persona 3: doctora de Telemedicina del Ministerio de Salud, Hospital "San Juan de Dios" (3er nivel) | `entrevistas-evidencia-notas/1-general.jpeg`, `2-procesos-internacion_expediente-clinico.jpeg`, `4-signos-vitales.jpeg` a `10-alertas.jpeg` |
 | **E2** | 12/12/2026 | Persona 3 | `entrevistas-evidencia-notas/3-roles.jpeg`, `horarios-turnos.png` |
 
-> Si alguna regla sale de una norma del Ministerio de Salud o de una norma
-> médica que te mencionaron en la entrevista, agrégalo en la columna "Origen".
-
 ## Convenciones
 
 - Todas las reglas viven en la **capa de servicios (dominio)** del backend que
