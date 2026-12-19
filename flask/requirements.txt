@@ -4,3 +4,5 @@ Flask-Cors==6.0.5
 psycopg[binary]
 gunicorn
 PyJWT[crypto]==2.15.1
+tzdata
+pytest==9.2.0
