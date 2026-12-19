@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { DJANGO_URL } from "../../config.js";
 import { useApi } from "../../api/useApi.js";
 import { useSession } from "../../auth/SessionContext.jsx";
@@ -126,7 +127,10 @@ export default function MyHospitalizations() {
                 <tr key={h.id}>
                   <td>{h.patient.id_card}</td>
                   <td>
-                    <strong>{h.patient.name}</strong>
+                    {/* CA2 de HU-11: la internación lleva al expediente clínico */}
+                    <Link to={`/expediente/${h.patient.id}`}>
+                      <strong>{h.patient.name}</strong>
+                    </Link>
                     <span className="table__sub">{h.address}</span>
                   </td>
                   <td>{formatDate(h.start_date)}</td>

@@ -139,3 +139,22 @@ def gp_hospitalization_row(h):
         "patient": patient_summary(h.consultation.patient),
         "discharging_gp": {"id": h.discharging_gp_id, "name": h.discharging_gp.doctor.name} if h.discharging_gp_id else None,
     }
+
+
+def my_consultation_row(c):
+    """Fila de "Mis consultas" (HU-03)."""
+    hospitalization = getattr(c, "home_hospitalization", None)
+    return {
+        "id": c.id,
+        "patient": patient_summary(c.patient),
+        "reason": c.reason,
+        "diagnosis": c.diagnosis,
+        "treatment": c.treatment,
+        "recorded_at": c.recorded_at.isoformat(timespec="seconds"),
+        "has_evolution": hasattr(c, "evolution"),
+        "hospitalization": (
+            {"id": hospitalization.id, "state": hospitalization.state, "state_label": hospitalization.get_state_display()}
+            if hospitalization
+            else None
+        ),
+    }

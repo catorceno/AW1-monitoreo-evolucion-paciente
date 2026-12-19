@@ -26,9 +26,11 @@ def create_app(test_config=None):
 
     register_error_handlers(app)
 
+    from .clinical_file_routes import bp as clinical_file_bp
     from .evolution_routes import bp as evolution_bp
     from .routes import bp
 
     app.register_blueprint(bp, url_prefix="/api")
     app.register_blueprint(evolution_bp, url_prefix="/api")
+    app.register_blueprint(clinical_file_bp, url_prefix="/api")
     return app
