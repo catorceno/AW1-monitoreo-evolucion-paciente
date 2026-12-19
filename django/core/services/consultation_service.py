@@ -1,6 +1,6 @@
 from ..repositories import consultation_repository
 from . import patient_service, roles, shift_rules
-from .exceptions import BusinessRuleError, ValidationError
+from .exceptions import BusinessRuleError, ForbiddenError, NotFoundError, ValidationError
 
 MIN_PATIENT_AGE = 18  # R05
 TEXT_FIELDS = {
@@ -56,3 +56,14 @@ def _validate(data):
     if fields:
         raise ValidationError("validation_error", "Revisa los campos marcados.", fields)
     return cleaned
+
+
+def get_own(assignment, consultation_id):
+    """Detalle de la consulta: solo para el especialista que la registró (R03 y R04)."""
+    roles.require_role(assignment, "specialist")
+    consultation = consultation_repository.get_detail(consultation_id)
+    if consultation is None:
+        raise NotFoundError("consultation_not_found", "La consulta no existe.")
+    if consultation.specialist_id != assignment.id:
+        raise ForbiddenError("not_consultation_owner", "Solo el especialista que registró la consulta puede verla.")
+    return consultation
