@@ -1,0 +1,81 @@
+# Vitalia: un solo comando levanta la base, los dos backends y el frontend.
+#   docker compose up -d --build
+# Django es el dueño del esquema (D1): el servicio migrate aplica sus migraciones y termina.
+
+x-db-env: &db-env
+  POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+  POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: 5432
+
+x-django-env: &django-env
+  <<: *db-env
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+  DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: ./django
+    command: python manage.py migrate --noinput
+    environment: *django-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  django:
+    build: ./django
+    restart: unless-stopped
+    environment: *django-env
+    ports:
+      - "127.0.0.1:8000:8000"   # solo Nginx del host llega aquí
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  flask:
+    build: ./flask
+    restart: unless-stopped
+    environment:
+      <<: *db-env
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Set FLASK_SECRET_KEY in .env}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_DJANGO_URL: ${VITE_DJANGO_URL:-http://localhost:8000}
+        VITE_FLASK_URL: ${VITE_FLASK_URL:-http://localhost:5000}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - django
+      - flask
+
+volumes:
+  postgres_data:
