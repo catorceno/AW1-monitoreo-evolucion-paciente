@@ -54,3 +54,17 @@ def evolution_to_dict(evolution):
             for m in measurements
         ],
     }
+
+
+def visit_to_dict(visit, started, has_evolution):
+    hospitalization = visit.home_hospitalization
+    return {
+        "id": visit.id,
+        "patient_id": hospitalization.consultation.id_patient,
+        "hospitalization_id": hospitalization.id,
+        "hospitalization_state": hospitalization.state,
+        "address": hospitalization.address,
+        "scheduled_at": visit.scheduled_at.isoformat(),
+        "started": started,
+        "has_evolution": has_evolution,
+    }

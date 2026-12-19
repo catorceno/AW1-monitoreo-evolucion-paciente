@@ -123,3 +123,22 @@ select.field__input { appearance: auto; }
   .consultation__grid { grid-template-columns: 1fr; }
   .vitals { grid-template-columns: 1fr; }
 }
+
+/* Textos largos sin espacios (direcciones) bajan de línea en vez de estirar el modal y la tabla */
+.modal, .table td { overflow-wrap: anywhere; }
+.modal form > * { min-width: 0; }
+
+/* HU-09: tarjetas de "Mis visitas pendientes" */
+.visit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; max-width: 760px; }
+.visit-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.visit-card__body { min-width: 0; overflow-wrap: anywhere; }
+.visit-card__body p { margin: 0; }
+.visit-card__time { font-size: 2rem; color: var(--plum); }
+.visit-card__date { font-size: 1rem; color: var(--muted); }
+.visit-card__address { font-size: 1.05rem; margin-top: 0.3rem !important; }
+.visit-card__patient { font-size: 0.9rem; margin: 0.2rem 0 0.4rem !important; }
+.visit-card__go {
+  flex: none; display: grid; place-items: center; width: 64px; height: 110px; border-radius: 18px;
+  background: #f6e3b4; color: var(--plum); font-size: 1.8rem; text-decoration: none;
+}
+.visit-address { overflow-wrap: anywhere; }

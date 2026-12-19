@@ -39,6 +39,13 @@ export default function RoleHome() {
           </Link>
         </p>
       )}
+      {me.role === "general_practitioner" && (
+        <p>
+          <Link className="btn btn--primary" to="/medico-general/visitas">
+            Mis visitas
+          </Link>
+        </p>
+      )}
       {me.role === "specialist" && (
         <p>
           <Link className="btn btn--primary" to="/especialista/consultas/nueva">

@@ -33,13 +33,39 @@ class Consultation(db.Model):
     patient = db.relationship("Patient")
 
 
+class HomeHospitalization(db.Model):
+    __tablename__ = "home_hospitalizations"
+
+    id = db.Column("id_home_hospitalization", BigId, primary_key=True)
+    id_consultation = db.Column(BigId, db.ForeignKey("consultations.id_consultation"), nullable=False, unique=True)
+    address = db.Column(db.String(255), nullable=False)
+    state = db.Column(db.String(12), nullable=False, default="active")
+
+    consultation = db.relationship("Consultation")
+
+
+class Visit(db.Model):
+    __tablename__ = "visits"
+
+    id = db.Column("id_visit", BigId, primary_key=True)
+    id_home_hospitalization = db.Column(
+        BigId, db.ForeignKey("home_hospitalizations.id_home_hospitalization"), nullable=False
+    )
+    # Apunta a assignments, igual que id_specialist de la consulta
+    id_designated_gp = db.Column(BigId, nullable=False)
+    visit_date = db.Column(db.Date, nullable=False)
+    scheduled_at = db.Column(db.DateTime(timezone=True), nullable=False)
+
+    home_hospitalization = db.relationship("HomeHospitalization")
+
+
 class Evolution(db.Model):
     __tablename__ = "evolutions"
 
     id = db.Column("id_evolution", BigId, primary_key=True)
     id_clinical_file = db.Column(BigId, db.ForeignKey("clinical_files.id_clinical_file"), nullable=False)
     id_consultation = db.Column(BigId, db.ForeignKey("consultations.id_consultation"), unique=True)
-    id_visit = db.Column(BigId, unique=True)  # la usa HU-10
+    id_visit = db.Column(BigId, db.ForeignKey("visits.id_visit"), unique=True)  # HU-10
     assessment = db.Column(db.String(11))
     observations = db.Column(db.Text, nullable=False)
     recorded_at = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.func.now())
