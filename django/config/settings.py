@@ -27,6 +27,8 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
+    # Traduce los errores de los servicios (AppError) a JSON con su código HTTP
+    "core.middleware.AppErrorMiddleware",
 ]
 
 # React vive en otro dominio: solo ese origen puede llamar a la API
