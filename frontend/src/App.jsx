@@ -9,6 +9,7 @@ import SessionError from "./pages/SessionError.jsx";
 import Status from "./pages/Status.jsx";
 import NewConsultation from "./pages/specialist/NewConsultation.jsx";
 import NewEvolution from "./pages/specialist/NewEvolution.jsx";
+import ConsultationDetail from "./pages/specialist/ConsultationDetail.jsx";
 
 function Loading() {
   return <p style={{ fontFamily: "system-ui, sans-serif", padding: "4rem", textAlign: "center" }}>Cargando…</p>;
@@ -31,6 +32,10 @@ export default function App() {
       <Route path="/" element={<Navigate to={ROLE_HOME[session.me.role]} replace />} />
       <Route path="/especialista" element={<RoleRoute role="specialist"><RoleHome /></RoleRoute>} />
       <Route path="/especialista/consultas/nueva" element={<RoleRoute role="specialist"><NewConsultation /></RoleRoute>} />
+      <Route
+        path="/especialista/consultas/:id"
+        element={<RoleRoute role="specialist"><ConsultationDetail /></RoleRoute>}
+      />
       <Route
         path="/especialista/consultas/:id/evolucion"
         element={<RoleRoute role="specialist"><NewEvolution /></RoleRoute>}
