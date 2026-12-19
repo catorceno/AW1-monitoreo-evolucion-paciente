@@ -14,6 +14,10 @@ import ActiveHospitalizations from "./pages/director/ActiveHospitalizations.jsx"
 import PendingVisits from "./pages/gp/PendingVisits.jsx";
 import NewVisitEvolution from "./pages/gp/NewVisitEvolution.jsx";
 import MyHospitalizations from "./pages/gp/MyHospitalizations.jsx";
+import MyConsultations from "./pages/specialist/MyConsultations.jsx";
+import ClinicalFile from "./pages/shared/ClinicalFile.jsx";
+
+const MEDICAL_ROLES = ["specialist", "director", "general_practitioner"];
 
 function Loading() {
   return <p style={{ fontFamily: "system-ui, sans-serif", padding: "4rem", textAlign: "center" }}>Cargando…</p>;
@@ -35,6 +39,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to={ROLE_HOME[session.me.role]} replace />} />
       <Route path="/especialista" element={<RoleRoute role="specialist"><RoleHome /></RoleRoute>} />
+      <Route path="/especialista/consultas" element={<RoleRoute role="specialist"><MyConsultations /></RoleRoute>} />
       <Route path="/especialista/consultas/nueva" element={<RoleRoute role="specialist"><NewConsultation /></RoleRoute>} />
       <Route
         path="/especialista/consultas/:id"
@@ -62,6 +67,8 @@ export default function App() {
         path="/medico-general/visitas/:id/evolucion"
         element={<RoleRoute role="general_practitioner"><NewVisitEvolution /></RoleRoute>}
       />
+      <Route path="/expediente" element={<RoleRoute role={MEDICAL_ROLES}><ClinicalFile /></RoleRoute>} />
+      <Route path="/expediente/:patientId" element={<RoleRoute role={MEDICAL_ROLES}><ClinicalFile /></RoleRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

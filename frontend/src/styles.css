@@ -153,3 +153,30 @@ select.field__input { appearance: auto; }
 }
 .choice input { accent-color: var(--plum); width: 1.1rem; height: 1.1rem; }
 .choice--selected { background: #f6e3b4; font-weight: 600; }
+
+/* HU-03: mis consultas */
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: 760px; }
+.consultation-card { overflow-wrap: anywhere; }
+.consultation-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.consultation-card .card__data { margin-bottom: 0.6rem; }
+.consultation-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.badge--info { background: #ede7f0; color: var(--text); }
+
+/* HU-02: expediente clínico */
+.file-layout { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 1.5rem; align-items: start; margin-top: 1rem; }
+.file-layout__main { display: grid; gap: 1rem; min-width: 0; }
+.file-layout__main h2 { margin: 0.5rem 0 0; font-size: 1.2rem; }
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.timeline__item { overflow-wrap: anywhere; }
+.timeline__meta { margin: 0 0 0.4rem !important; }
+.readings { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; }
+.reading { border: 1px solid #2e7d32; border-radius: 6px; padding: 0.4rem 0.6rem; display: grid; }
+.reading__label { font-size: 0.8rem; color: var(--muted); }
+.reading__value { font-size: 1.1rem; }
+.reading__alert { font-size: 0.8rem; font-weight: 600; }
+.reading--level-1 { border-color: #c49000; background: #fff8e1; }
+.reading--level-2 { border-color: #e65100; background: #fff3e0; }
+.reading--level-3 { border-color: var(--danger); background: #fdecea; }
+@media (max-width: 720px) {
+  .file-layout { grid-template-columns: 1fr; }
+}
