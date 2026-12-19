@@ -2,6 +2,7 @@ from django.conf import settings
 
 from ..auth.errors import AuthError
 from ..repositories import assignment_repository
+from . import shift_rules
 
 
 def current_assignment(payload):
@@ -35,4 +36,6 @@ def to_dict(assignment):
             "start_time": assignment.shift.start_time.strftime("%H:%M"),
             "end_time": assignment.shift.end_time.strftime("%H:%M"),
         },
+        # R01: React deshabilita los botones de registro fuera del turno
+        "on_shift": shift_rules.is_on_shift(assignment.shift, shift_rules.now_local()),
     }
