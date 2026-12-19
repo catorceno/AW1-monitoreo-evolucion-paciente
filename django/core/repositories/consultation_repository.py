@@ -24,3 +24,17 @@ def get_detail(consultation_id):
         .filter(id=consultation_id)
         .first()
     )
+
+
+def by_specialist(specialist_id, ci=None, oldest_first=False):
+    """HU-03: las consultas de esa asignación (su hospital), con paciente, evolución e internación.
+
+    `select_related` trae todo en una sola consulta SQL por página.
+    """
+    order = ("recorded_at", "id") if oldest_first else ("-recorded_at", "-id")
+    query = Consultation.objects.select_related("patient", "evolution", "home_hospitalization").filter(
+        specialist_id=specialist_id
+    )
+    if ci:
+        query = query.filter(patient__id_card__startswith=ci)
+    return query.order_by(*order)
