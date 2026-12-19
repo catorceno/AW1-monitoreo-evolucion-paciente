@@ -29,3 +29,8 @@ def create(*, clinical_file_id, observations, values, consultation_id=None, visi
         db.session.rollback()
         return None
     return evolution
+
+
+def exists_for_visit(visit_id):
+    query = db.select(Evolution.id).filter_by(id_visit=visit_id)
+    return db.session.execute(query).first() is not None
