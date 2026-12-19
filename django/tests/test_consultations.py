@@ -89,7 +89,7 @@ def test_only_specialist_registers(login_as, make_assignment, fixed_now, valid_c
 def test_requires_token(db, valid_consultation):
     from django.test import Client
 
-    response = Client(HTTP_HOST="localhost").post("/api/consultations", valid_consultation, content_type="application/json")
+    response = Client().post("/api/consultations", valid_consultation, content_type="application/json")
     assert response.status_code == 401
 
 

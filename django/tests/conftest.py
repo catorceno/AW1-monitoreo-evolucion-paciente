@@ -99,7 +99,7 @@ def login_as(monkeypatch):
     def login(assignment):
         payload = {settings.AUTH0_EMAIL_CLAIM: assignment.doctor.email}
         monkeypatch.setattr(decorators, "verify_decode_jwt", lambda token: payload)
-        return Client(HTTP_AUTHORIZATION="Bearer token-de-prueba", HTTP_HOST="localhost")
+        return Client(HTTP_AUTHORIZATION="Bearer token-de-prueba")
 
     return login
 
