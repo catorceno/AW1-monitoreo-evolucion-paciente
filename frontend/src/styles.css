@@ -63,6 +63,29 @@ main { max-width: 1100px; margin: 0 auto; }
 
 .actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; }
 
+/* HU-05: signos vitales, coloreados por nivel de alerta del umbral (CA5) */
+.vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+.vitals__bp { grid-column: 1 / -1; border: none; padding: 0; margin: 0; }
+.vitals__bp-inputs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: start; }
+.vitals__slash { font-size: 1.5rem; color: var(--muted); padding-top: 0.5rem; }
+.vital { display: grid; gap: 0.3rem; }
+.vital__row { display: flex; align-items: center; gap: 0.5rem; }
+.vital__input { width: 100%; min-width: 0; box-sizing: border-box; border-width: 2px; }
+.vital__unit { color: var(--muted); min-width: 2.8rem; }
+.vital__hint { font-size: 0.85rem; }
+.vital--level-0 .vital__input { border-color: #2e7d32; }
+.vital--level-0 .vital__hint { color: #2e7d32; }
+.vital--level-1 .vital__input { border-color: #c49000; background: #fff8e1; }
+.vital--level-1 .vital__hint { color: #8a6500; }
+.vital--level-2 .vital__input { border-color: #e65100; background: #fff3e0; }
+.vital--level-2 .vital__hint { color: #b34000; }
+.vital--level-3 .vital__input { border-color: var(--danger); background: #fdecea; }
+.vital--level-3 .vital__hint { color: var(--danger); font-weight: 600; }
+.vital--invalid .vital__input { border-color: var(--danger); }
+.vital--invalid .vital__hint { color: var(--danger); }
+.saved { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.4rem; }
+
 @media (max-width: 760px) {
   .consultation__grid { grid-template-columns: 1fr; }
+  .vitals { grid-template-columns: 1fr; }
 }

@@ -3,7 +3,7 @@ import { DJANGO_URL } from "../config.js";
 import { useApi } from "../api/useApi.js";
 import { formatAge, SEX_LABEL } from "../utils/format.js";
 
-/** Ficha del paciente elegido (CA1 de HU-04). */
+/** Ficha del paciente (CA1 de HU-04). Sin `onClear` no se puede cambiar (HU-05). */
 export default function PatientCard({ patientId, onClear }) {
   const api = useApi();
   const [state, setState] = useState({ status: "loading" });
@@ -45,9 +45,11 @@ export default function PatientCard({ patientId, onClear }) {
         <dt>Dirección:</dt>
         <dd>{p.address || "—"}</dd>
       </dl>
-      <button className="link" onClick={onClear}>
-        Cambiar paciente
-      </button>
+      {onClear && (
+        <button className="link" onClick={onClear}>
+          Cambiar paciente
+        </button>
+      )}
     </div>
   );
 }
