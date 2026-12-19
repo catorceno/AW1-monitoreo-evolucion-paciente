@@ -5,6 +5,8 @@ import { useApi } from "../../api/useApi.js";
 
 const timeOf = (iso) => new Date(iso).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit", hour12: false });
 const dateOf = (iso) => iso.split("-").reverse().join("/");
+// En el turno noche visit_date es el día en que empezó el turno; al médico le sirve el día del calendario
+const localDate = (iso) => new Date(iso).toLocaleDateString("en-CA"); // AAAA-MM-DD
 
 /** HU-09: visitas designadas al médico general que aún no tienen evolución, por hora. */
 export default function PendingVisits() {
@@ -32,7 +34,7 @@ export default function PendingVisits() {
   }, [ci, attempt, api]);
 
   const visits = state.visits;
-  const today = new Date().toLocaleDateString("en-CA"); // AAAA-MM-DD en la hora local
+  const today = localDate(new Date().toISOString());
 
   return (
     <>
@@ -63,7 +65,9 @@ export default function PendingVisits() {
             <div className="visit-card__body">
               <p className="visit-card__time">
                 {timeOf(v.scheduled_at)}
-                {v.visit_date !== today && <span className="visit-card__date"> · {dateOf(v.visit_date)}</span>}
+                {localDate(v.scheduled_at) !== today && (
+                  <span className="visit-card__date"> · {dateOf(localDate(v.scheduled_at))}</span>
+                )}
               </p>
               <p className="visit-card__address">{v.address}</p>
               <p className="muted visit-card__patient">

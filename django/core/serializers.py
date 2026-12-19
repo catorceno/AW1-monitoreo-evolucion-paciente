@@ -130,3 +130,12 @@ def pending_visit(v, started):
         "hospitalization_id": h.id,
         "patient": patient_summary(h.consultation.patient),
     }
+
+
+def gp_hospitalization_row(h):
+    """Fila de "Internaciones en casa asignadas" (HU-11)."""
+    return {
+        **hospitalization(h),
+        "patient": patient_summary(h.consultation.patient),
+        "discharging_gp": {"id": h.discharging_gp_id, "name": h.discharging_gp.doctor.name} if h.discharging_gp_id else None,
+    }

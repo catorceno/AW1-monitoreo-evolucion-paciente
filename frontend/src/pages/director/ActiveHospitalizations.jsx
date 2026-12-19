@@ -6,7 +6,7 @@ import { isOnShift } from "../../utils/format.js";
 import VisitModal from "../../components/VisitModal.jsx";
 
 const formatDate = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
-const formatTime = (iso) => iso.slice(11, 16);
+const formatTime = (iso) => new Date(iso).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit", hour12: false });
 
 /** HU-07: internaciones activas del centro, paginadas en el servidor. HU-08: "Designar visita". */
 export default function ActiveHospitalizations() {
