@@ -83,3 +83,36 @@ def consultation_detail(c):
         "evolution": evolution_summary(evolution) if evolution else None,
         "hospitalization": hospitalization(home) if home else None,
     }
+
+
+def shift(s):
+    return {
+        "name": s.name,
+        "label": s.get_name_display(),
+        "start_time": s.start_time.strftime("%H:%M"),
+        "end_time": s.end_time.strftime("%H:%M"),
+    }
+
+
+def visit(v):
+    return {
+        "id": v.id,
+        "hospitalization_id": v.home_hospitalization_id,
+        "gp": {"id": v.designated_gp_id, "name": v.designated_gp.doctor.name},
+        "visit_date": v.visit_date.isoformat(),
+        "scheduled_at": v.scheduled_at.isoformat(timespec="minutes"),
+    }
+
+
+def hospitalization_row(h, today_visit):
+    """Fila de "Internaciones en casa activas" (HU-07): si hoy ya tiene visita, el botón se deshabilita."""
+    patient = h.consultation.patient
+    return {
+        **hospitalization(h),
+        "patient": patient_summary(patient),
+        "today_visit": visit(today_visit) if today_visit else None,
+    }
+
+
+def gp_option(gp, busy_today):
+    return {"id": gp.id, "name": gp.doctor.name, "shift": shift(gp.shift), "busy_today": busy_today}

@@ -10,6 +10,7 @@ import Status from "./pages/Status.jsx";
 import NewConsultation from "./pages/specialist/NewConsultation.jsx";
 import NewEvolution from "./pages/specialist/NewEvolution.jsx";
 import ConsultationDetail from "./pages/specialist/ConsultationDetail.jsx";
+import ActiveHospitalizations from "./pages/director/ActiveHospitalizations.jsx";
 
 function Loading() {
   return <p style={{ fontFamily: "system-ui, sans-serif", padding: "4rem", textAlign: "center" }}>Cargando…</p>;
@@ -41,6 +42,10 @@ export default function App() {
         element={<RoleRoute role="specialist"><NewEvolution /></RoleRoute>}
       />
       <Route path="/director" element={<RoleRoute role="director"><RoleHome /></RoleRoute>} />
+      <Route
+        path="/director/internaciones"
+        element={<RoleRoute role="director"><ActiveHospitalizations /></RoleRoute>}
+      />
       <Route path="/medico-general" element={<RoleRoute role="general_practitioner"><RoleHome /></RoleRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

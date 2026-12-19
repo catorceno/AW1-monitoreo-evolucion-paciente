@@ -53,6 +53,9 @@ class Command(BaseCommand):
             (opts["specialist"], "Especialista Demo", "1000001", "specialist", third, morning),
             (opts["director"], "Director Demo", "1000002", "director", center, morning),
             (opts["gp"], "Médico General Demo", "1000003", "general_practitioner", center, morning),
+            # HU-08: más médicos generales del Centro Fátima para elegir en "Designar visita" (no inician sesión)
+            ("mg.tarde@vitalia.demo", "Dra. Rosa Tarde", "1000004", "general_practitioner", center, afternoon),
+            ("mg.noche@vitalia.demo", "Dr. Pablo Noche", "1000005", "general_practitioner", center, night),
         ]
         for email, name, id_card, role, hospital, shift in people:
             doctor, _ = Doctor.objects.get_or_create(email=email, defaults={"name": name, "id_card": id_card, "contact": "70000000"})

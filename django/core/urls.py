@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import consultation_views, hospital_views, patient_views, views
+from . import consultation_views, hospital_views, hospitalization_views, patient_views, views
 
 urlpatterns = [
     path("health", views.health),
@@ -11,4 +11,8 @@ urlpatterns = [
     path("consultations/<int:consultation_id>", consultation_views.consultation_detail),
     path("consultations/<int:consultation_id>/hospitalization", consultation_views.create_hospitalization),
     path("hospitals/first-level", hospital_views.first_level_hospitals),
+    path("hospitalizations", hospitalization_views.list_hospitalizations),
+    path("hospitalizations/<int:hospitalization_id>", hospitalization_views.get_hospitalization),
+    path("hospitalizations/<int:hospitalization_id>/visits", hospitalization_views.designate_visit),
+    path("general-practitioners", hospitalization_views.list_general_practitioners),
 ]

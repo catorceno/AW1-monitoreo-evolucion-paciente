@@ -32,6 +32,13 @@ export default function RoleHome() {
         Turno: {me.shift.start_time} a {me.shift.end_time}
       </p>
       <p>Flask (mismo token): {flask}</p>
+      {me.role === "director" && (
+        <p>
+          <Link className="btn btn--primary" to="/director/internaciones">
+            Internaciones en casa
+          </Link>
+        </p>
+      )}
       {me.role === "specialist" && (
         <p>
           <Link className="btn btn--primary" to="/especialista/consultas/nueva">
