@@ -16,6 +16,8 @@ class ClinicalFile(db.Model):
 
     id = db.Column("id_clinical_file", BigId, primary_key=True)
     id_patient = db.Column(BigId, db.ForeignKey("patients.id_patient"), nullable=False, unique=True)
+    admission = db.Column(db.Text, nullable=False, default="")  # HU-02
+    clinical_history = db.Column(db.Text, nullable=False, default="")
 
 
 class Consultation(db.Model):
