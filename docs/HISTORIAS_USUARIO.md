@@ -139,6 +139,10 @@ paciente al momento de internarlo**.
   otra, entonces la API responde `409 consultation_evolution_exists`.
 - **CA4:** Dada la evolución de una consulta, cuando se muestra el formulario,
   entonces no aparece el selector de valoración.
+- **CA5:** Dado que escribe un valor de signo vital, cuando el valor sale del
+  rango normal, entonces el campo se marca con el nivel de alerta del umbral
+  correspondiente (`thresholds`) mientras escribe, sin impedir el envío si el
+  valor está dentro del rango válido.
 
 ### HU-06 — Internar al paciente en su domicilio
 
@@ -253,6 +257,10 @@ personal vean cómo evoluciona el paciente**.
   otra, entonces la API responde `409 visit_evolution_exists`.
 - **CA5:** Dado que no elige una valoración, cuando intenta enviar, entonces
   ve el error antes de enviar y la API responde `422 assessment_required`.
+- **CA6:** Dado que escribe un valor de signo vital, cuando el valor sale del
+  rango normal, entonces el campo se marca con el nivel de alerta del umbral
+  correspondiente (`thresholds`) mientras escribe, sin impedir el envío si el
+  valor está dentro del rango válido.
 
 ### HU-11 — Ver las internaciones que visité
 
