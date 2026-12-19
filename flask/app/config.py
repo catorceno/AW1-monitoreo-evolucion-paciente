@@ -19,3 +19,5 @@ class Config:
     AUTH0_DOMAIN = os.environ.get("AUTH0_DOMAIN", "")
     AUTH0_AUDIENCE = os.environ.get("AUTH0_AUDIENCE", "")
     AUTH0_EMAIL_CLAIM = os.environ.get("AUTH0_EMAIL_CLAIM", "https://vitalia-api/email")
+    # Los turnos (R01) se comparan con la hora de Bolivia, igual que en Django
+    TIME_ZONE = os.environ.get("TIME_ZONE", "America/La_Paz")
