@@ -43,6 +43,9 @@ export default function RoleHome() {
         <p>
           <Link className="btn btn--primary" to="/medico-general/visitas">
             Mis visitas
+          </Link>{" "}
+          <Link className="btn btn--secondary" to="/medico-general/internaciones">
+            Mis internaciones
           </Link>
         </p>
       )}
