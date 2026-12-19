@@ -15,3 +15,7 @@ class Config:
     CORS_ALLOWED_ORIGINS = [
         o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()
     ]
+    # Auth0: el mismo token sirve para Django y Flask (D2)
+    AUTH0_DOMAIN = os.environ.get("AUTH0_DOMAIN", "")
+    AUTH0_AUDIENCE = os.environ.get("AUTH0_AUDIENCE", "")
+    AUTH0_EMAIL_CLAIM = os.environ.get("AUTH0_EMAIL_CLAIM", "https://vitalia-api/email")

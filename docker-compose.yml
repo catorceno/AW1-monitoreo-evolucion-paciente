@@ -9,8 +9,14 @@ x-db-env: &db-env
   POSTGRES_HOST: db
   POSTGRES_PORT: 5432
 
+# Los dos backends validan el mismo token de Auth0 (requisito 1)
+x-auth-env: &auth-env
+  AUTH0_DOMAIN: ${AUTH0_DOMAIN:?Set AUTH0_DOMAIN in .env}
+  AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:?Set AUTH0_AUDIENCE in .env}
+  AUTH0_EMAIL_CLAIM: ${AUTH0_EMAIL_CLAIM:-https://vitalia-api/email}
+
 x-django-env: &django-env
-  <<: *db-env
+  <<: [*db-env, *auth-env]
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
   DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
   DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
@@ -54,7 +60,7 @@ services:
     build: ./flask
     restart: unless-stopped
     environment:
-      <<: *db-env
+      <<: [*db-env, *auth-env]
       FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Set FLASK_SECRET_KEY in .env}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
       GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
@@ -70,6 +76,9 @@ services:
       args:
         VITE_DJANGO_URL: ${VITE_DJANGO_URL:-http://localhost:8000}
         VITE_FLASK_URL: ${VITE_FLASK_URL:-http://localhost:5000}
+        VITE_AUTH0_DOMAIN: ${AUTH0_DOMAIN}
+        VITE_AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:?Set AUTH0_CLIENT_ID in .env}
+        VITE_AUTH0_AUDIENCE: ${AUTH0_AUDIENCE}
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:80"

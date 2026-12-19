@@ -2,3 +2,4 @@ Django>=5.2,<5.3
 psycopg[binary]
 gunicorn
 django-cors-headers
+PyJWT[crypto]==2.15.1

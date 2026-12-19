@@ -46,6 +46,12 @@ DATABASES = {
     }
 }
 
+# Auth0: el mismo token sirve para Django y Flask (D2)
+AUTH0_DOMAIN = os.environ.get("AUTH0_DOMAIN", "")
+AUTH0_AUDIENCE = os.environ.get("AUTH0_AUDIENCE", "")
+# Claim que agrega la Action de Auth0 con el correo del usuario
+AUTH0_EMAIL_CLAIM = os.environ.get("AUTH0_EMAIL_CLAIM", "https://vitalia-api/email")
+
 LANGUAGE_CODE = "es"
 TIME_ZONE = "America/La_Paz"
 USE_I18N = True
