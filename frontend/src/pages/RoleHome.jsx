@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
+import { Link } from "react-router";
 import { FLASK_URL, ROLE_LABEL } from "../config.js";
 import { useSession } from "../auth/SessionContext.jsx";
 
@@ -31,6 +32,13 @@ export default function RoleHome() {
         Turno: {me.shift.start_time} a {me.shift.end_time}
       </p>
       <p>Flask (mismo token): {flask}</p>
+      {me.role === "specialist" && (
+        <p>
+          <Link className="btn btn--primary" to="/especialista/consultas/nueva">
+            Nueva consulta
+          </Link>
+        </p>
+      )}
     </>
   );
 }

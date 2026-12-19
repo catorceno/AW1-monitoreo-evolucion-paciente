@@ -7,6 +7,8 @@ import Login from "./pages/Login.jsx";
 import RoleHome from "./pages/RoleHome.jsx";
 import SessionError from "./pages/SessionError.jsx";
 import Status from "./pages/Status.jsx";
+import NewConsultation from "./pages/specialist/NewConsultation.jsx";
+import ConsultationCreated from "./pages/specialist/ConsultationCreated.jsx";
 
 function Loading() {
   return <p style={{ fontFamily: "system-ui, sans-serif", padding: "4rem", textAlign: "center" }}>Cargando…</p>;
@@ -28,6 +30,11 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to={ROLE_HOME[session.me.role]} replace />} />
       <Route path="/especialista" element={<RoleRoute role="specialist"><RoleHome /></RoleRoute>} />
+      <Route path="/especialista/consultas/nueva" element={<RoleRoute role="specialist"><NewConsultation /></RoleRoute>} />
+      <Route
+        path="/especialista/consultas/:id/evolucion"
+        element={<RoleRoute role="specialist"><ConsultationCreated /></RoleRoute>}
+      />
       <Route path="/director" element={<RoleRoute role="director"><RoleHome /></RoleRoute>} />
       <Route path="/medico-general" element={<RoleRoute role="general_practitioner"><RoleHome /></RoleRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
