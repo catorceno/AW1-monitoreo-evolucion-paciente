@@ -3,3 +3,4 @@ Flask-SQLAlchemy==3.1.1
 Flask-Cors==6.0.5
 psycopg[binary]
 gunicorn
+PyJWT[crypto]==2.15.1
