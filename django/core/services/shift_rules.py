@@ -1,5 +1,7 @@
 """Reglas comunes a toda acción de registro: R01 (turno) y R02 (asignación activa)."""
 
+from datetime import datetime, timedelta
+
 from django.utils import timezone
 
 from .exceptions import ForbiddenError
@@ -38,3 +40,22 @@ def require_can_write(assignment, now=None):
             "out_of_shift",
             f"Fuera de tu turno ({start} a {end}) solo puedes ver información, no registrar.",
         )
+
+
+def shift_day(shift, moment):
+    """Día al que pertenece `moment` dentro del turno (CA5 de HU-08).
+
+    En el turno noche, lo que pasa después de medianoche cuenta para el día en
+    que empezó el turno: el martes a las 02:00 del turno noche es "lunes".
+    """
+    crosses_midnight = shift.start_time > shift.end_time
+    if crosses_midnight and moment.time() < shift.end_time:
+        return moment.date() - timedelta(days=1)
+    return moment.date()
+
+
+def moment_in_shift_day(shift, day, at_time, tz):
+    """La fecha y hora real de `at_time` dentro del turno que empieza el día `day`."""
+    crosses_midnight = shift.start_time > shift.end_time
+    date = day + timedelta(days=1) if crosses_midnight and at_time < shift.end_time else day
+    return datetime.combine(date, at_time, tzinfo=tz)
