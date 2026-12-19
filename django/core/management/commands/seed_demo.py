@@ -1,19 +1,27 @@
-"""Datos mínimos para probar el login (HU-01) antes del script de carga (#4).
+"""Datos mínimos para probar la app antes del script de carga (#4).
 
     docker compose exec django python manage.py seed_demo \
         --specialist correo1@x.com --director correo2@x.com --gp correo3@x.com
+
+Se puede correr varias veces: lo que ya existe no se duplica.
 """
 
-from datetime import date, time
+from datetime import date, time, timedelta
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from core.models import Assignment, Doctor, Hospital, HospitalShift, Shift
+from core.services.patient_service import add_months
+from core.models import Assignment, ClinicalFile, Doctor, Hospital, HospitalShift, Patient, Shift
+
+
+def _years_ago(years, months=0, days=0):
+    """Fecha de nacimiento relativa a hoy, para que las edades de prueba no caduquen."""
+    return add_months(date.today(), -(12 * years + months)) - timedelta(days=days)
 
 
 class Command(BaseCommand):
-    help = "Crea turnos, dos hospitales y un médico por rol con los correos dados."
+    help = "Crea turnos, dos hospitales, un médico por rol y pacientes de prueba."
 
     def add_arguments(self, parser):
         parser.add_argument("--specialist", required=True)
@@ -27,11 +35,13 @@ class Command(BaseCommand):
         night, _ = Shift.objects.get_or_create(name="night", defaults={"start_time": time(19, 30), "end_time": time(7, 30)})
 
         third, _ = Hospital.objects.get_or_create(name="Hospital San Juan de Dios", defaults={"level": "3", "address": "Santa Cruz"})
-        center, _ = Hospital.objects.get_or_create(name="Centro de Salud Fátima", defaults={"level": "1", "address": "Santa Cruz"})
-        for shift in (morning, afternoon, night):
-            HospitalShift.objects.get_or_create(hospital=third, shift=shift)
-        for shift in (morning, afternoon):
-            HospitalShift.objects.get_or_create(hospital=center, shift=shift)
+        # 1er nivel integral: atiende 24 h, así hay turno noche para probar de madrugada
+        center, _ = Hospital.objects.update_or_create(
+            name="Centro de Salud Fátima", defaults={"level": "1_integral", "address": "Santa Cruz"}
+        )
+        for hospital in (third, center):
+            for shift in (morning, afternoon, night):
+                HospitalShift.objects.get_or_create(hospital=hospital, shift=shift)
 
         people = [
             (opts["specialist"], "Especialista Demo", "1000001", "specialist", third, morning),
@@ -45,4 +55,26 @@ class Command(BaseCommand):
                 defaults={"hospital": hospital, "shift": shift, "role": role, "hire_date": date(2026, 1, 1)},
             )
             self.stdout.write(f"{role}: {email}")
+
+        # Pacientes de prueba para HU-04: adultos, un menor y uno que cumple 18 hoy (R05)
+        patients = [
+            ("8673021", "Ana María Rojas Pérez", _years_ago(21, 5, 1), "female", "Estudiante"),
+            ("8673022", "Luis Fernando Rojas Pérez", _years_ago(30, 2), "male", "Contador"),
+            ("8673023", "Diego Rojas Pérez", _years_ago(16, 4), "male", "Estudiante"),
+            ("4512345", "Carmen Vaca Suárez", _years_ago(78, 1, 10), "female", "Jubilada"),
+            ("4512346", "Mario Suárez Vaca", _years_ago(18), "male", "Estudiante"),
+        ]
+        for id_card, name, birthdate, sex, occupation in patients:
+            patient, created = Patient.objects.get_or_create(
+                id_card=id_card,
+                defaults={
+                    "name": name, "birthdate": birthdate, "sex": sex, "occupation": occupation,
+                    "contact": "76468337", "address": "Av. Perimetral #570, Santa Cruz",
+                },
+            )
+            if created:
+                ClinicalFile.objects.create(
+                    patient=patient, admission="Datos de prueba.", clinical_history="Sin antecedentes registrados."
+                )
+        self.stdout.write(f"pacientes de prueba: {', '.join(p[0] for p in patients)}")
         self.stdout.write(self.style.SUCCESS("Listo."))
