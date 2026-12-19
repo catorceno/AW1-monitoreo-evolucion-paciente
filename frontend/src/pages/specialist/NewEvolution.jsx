@@ -39,8 +39,11 @@ function Saved({ evolution }) {
         </p>
       </div>
       <div className="actions">
-        <Link className="btn btn--primary" to="/especialista">
+        <Link className="btn btn--secondary" to="/especialista">
           Volver al inicio
+        </Link>
+        <Link className="btn btn--primary" to={`/especialista/consultas/${evolution.consultation_id}`}>
+          Ver detalle de la consulta
         </Link>
       </div>
     </>
@@ -124,7 +127,7 @@ export default function NewEvolution() {
       <>
         <h1 className="page-title">Consulta #{consultation.id}</h1>
         <p>Esta consulta ya tiene su evolución registrada (una por consulta).</p>
-        <Link to="/especialista">Volver al inicio</Link>
+        <Link to={`/especialista/consultas/${consultation.id}`}>Ver detalle de la consulta</Link>
       </>
     );
 

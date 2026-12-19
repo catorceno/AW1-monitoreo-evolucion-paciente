@@ -85,6 +85,25 @@ main { max-width: 1100px; margin: 0 auto; }
 .vital--invalid .vital__hint { color: var(--danger); }
 .saved { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.4rem; }
 
+/* HU-06: detalle de la consulta y modal de internación */
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.consultation__side { display: grid; gap: 1rem; }
+.card--empty {
+  background: transparent; border: 1px dashed var(--plum-soft); box-shadow: none; color: var(--muted);
+  text-align: center; padding: 3rem 1.25rem;
+}
+.box { background: var(--white); border-radius: 6px; padding: 0.9rem 1rem; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); }
+.box__title { margin: 0 0 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.box p { margin: 0.3rem 0 0; white-space: pre-wrap; }
+.modal { border: none; border-radius: 10px; padding: 1.75rem; width: min(440px, 90vw); }
+.modal::backdrop { background: rgb(0 0 0 / 45%); }
+.modal form { display: grid; gap: 1rem; }
+.modal__header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.modal__title { margin: 0; font-weight: 400; font-size: 1.3rem; }
+.modal__close { background: none; border: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--text); }
+.modal__actions { display: flex; justify-content: center; margin-top: 0.5rem; }
+select.field__input { appearance: auto; }
+
 @media (max-width: 760px) {
   .consultation__grid { grid-template-columns: 1fr; }
   .vitals { grid-template-columns: 1fr; }
