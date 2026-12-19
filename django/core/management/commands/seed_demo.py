@@ -21,7 +21,7 @@ def _years_ago(years, months=0, days=0):
 
 
 class Command(BaseCommand):
-    help = "Crea turnos, dos hospitales, un médico por rol y pacientes de prueba."
+    help = "Crea turnos, tres hospitales, un médico por rol y pacientes de prueba."
 
     def add_arguments(self, parser):
         parser.add_argument("--specialist", required=True)
@@ -39,6 +39,12 @@ class Command(BaseCommand):
         center, _ = Hospital.objects.update_or_create(
             name="Centro de Salud Fátima", defaults={"level": "1_integral", "address": "Santa Cruz"}
         )
+        # 1er nivel: segundo centro para elegir en la internación domiciliaria (HU-06)
+        bosques, _ = Hospital.objects.get_or_create(
+            name="Centro de Salud Los Bosques", defaults={"level": "1", "address": "Santa Cruz"}
+        )
+        for shift in (morning, afternoon):  # 1er nivel: no atiende de noche
+            HospitalShift.objects.get_or_create(hospital=bosques, shift=shift)
         for hospital in (third, center):
             for shift in (morning, afternoon, night):
                 HospitalShift.objects.get_or_create(hospital=hospital, shift=shift)
