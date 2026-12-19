@@ -116,3 +116,17 @@ def hospitalization_row(h, today_visit):
 
 def gp_option(gp, busy_today):
     return {"id": gp.id, "name": gp.doctor.name, "shift": shift(gp.shift), "busy_today": busy_today}
+
+
+def pending_visit(v, started):
+    """Tarjeta de "Mis visitas pendientes" (HU-09)."""
+    h = v.home_hospitalization
+    return {
+        "id": v.id,
+        "visit_date": v.visit_date.isoformat(),
+        "scheduled_at": v.scheduled_at.isoformat(timespec="minutes"),
+        "started": started,
+        "address": h.address,
+        "hospitalization_id": h.id,
+        "patient": patient_summary(h.consultation.patient),
+    }

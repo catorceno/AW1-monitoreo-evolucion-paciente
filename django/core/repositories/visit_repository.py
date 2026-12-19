@@ -29,3 +29,15 @@ def create(hospitalization, director, gp, visit_date, scheduled_at):
         visit_date=visit_date,
         scheduled_at=scheduled_at,
     )
+
+
+def pending_for_gp(gp_id, ci=None):
+    """HU-09: visitas del médico sin evolución, de internaciones activas, por hora."""
+    visits = (
+        Visit.objects.select_related("home_hospitalization__consultation__patient")
+        .filter(designated_gp_id=gp_id, evolution__isnull=True, home_hospitalization__state="active")
+        .order_by("scheduled_at", "id")
+    )
+    if ci:
+        visits = visits.filter(home_hospitalization__consultation__patient__id_card__startswith=ci)
+    return visits
